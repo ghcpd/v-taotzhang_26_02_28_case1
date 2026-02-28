@@ -22,13 +22,17 @@ def _create_check_in_event(
     check_in = {
         "type": "check_in",
         "monitor_slug": monitor_slug,
-        "monitor_config": monitor_config or {},
         "check_in_id": check_in_id,
         "status": status,
         "duration": duration_s,
         "environment": options.get("environment", None),
         "release": options.get("release", None),
     }
+
+    # The backend rejects check-in events containing an empty `monitor_config`.
+    # Only include `monitor_config` when a non-empty dict is provided.
+    if monitor_config:
+        check_in["monitor_config"] = monitor_config
 
     return check_in
 
