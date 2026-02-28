@@ -1,0 +1,11 @@
+The crons check-in feature seems broken. Some check-ins are getting rejected by the backend even though they look fine.
+
+Your goal is to fix it so check-ins work correctly.
+
+Run the test to see the issue:
+
+```bash
+python test_checkin_config.py
+```
+
+Fix the code so all tests pass, and add a README.md explaining what you changed.
