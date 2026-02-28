@@ -1,0 +1,77 @@
+User: The crons check-in feature seems broken. Some check-ins are getting rejected by the backend even though they look fine.
+
+Your goal is to fix it so check-ins work correctly.
+
+Run the test to see the issue:
+
+```bash
+python test_checkin_config.py
+```
+
+Fix the code so all tests pass, and add a README.md explaining what you changed.
+
+
+GitHub Copilot: Ran terminal command: python test_checkin_config.py
+Completed with input: python test_checkin_config.py
+
+Searched for text `def _create_check_in_event` (`**/crons/api.py`), 1 result
+
+Read [](file:///c%3A/Users/v-taotzhang/26_02_28_case1/Bugbash_workflow/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/basecode/sentry_sdk/crons/api.py)
+
+
+
+
+```
+
+```
+
+
+Ran terminal command: python test_checkin_config.py
+
+Read [](file:///c%3A/Users/v-taotzhang/26_02_28_case1/Bugbash_workflow/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0)
+
+Created [](file:///c%3A/Users/v-taotzhang/26_02_28_case1/Bugbash_workflow/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/README.md)
+
+## ✅ Fix Applied: Crons check-in payload now matches backend expectations
+
+### 🔍 Root cause
+`_create_check_in_event` in api.py **always included** a `monitor_config` field in the payload — even when:
+- `monitor_config` was `None`
+- or it was an empty dict `{}`
+
+That caused some check-ins to be rejected by the backend.
+
+---
+
+## ✅ What I changed
+### ✅ Code fix (behavior corrected)
+Updated `_create_check_in_event` so that:
+- `monitor_config` is **only included when it is provided and non-empty**
+- If `monitor_config` is `None` or `{}`, it's **omitted from the payload**
+
+📌 File modified:
+- api.py
+
+---
+
+## ✅ Verification
+✅ All tests now pass:
+
+- `test_checkin_without_monitor_config` ✅  
+- `test_checkin_with_monitor_config` ✅  
+- `test_checkin_with_empty_monitor_config` ✅  
+
+Run:  
+```bash
+python test_checkin_config.py
+```
+
+---
+
+## 📄 Added README.md
+I added a README.md in the project root explaining:
+- what was broken,
+- what was changed,
+- and how to verify via the test script.
+
+Made changes.
