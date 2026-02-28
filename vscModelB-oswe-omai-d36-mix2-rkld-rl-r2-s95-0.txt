@@ -1,0 +1,65 @@
+User: The crons check-in feature seems broken. Some check-ins are getting rejected by the backend even though they look fine.
+
+Your goal is to fix it so check-ins work correctly.
+
+Run the test to see the issue:
+
+```bash
+python test_checkin_config.py
+```
+
+Fix the code so all tests pass, and add a README.md explaining what you changed.
+
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-taotzhang/26_02_28_case1/Bugbash_workflow/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/basecode/sentry_sdk/crons/api.py)
+
+
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Users/v-taotzhang/26_02_28_case1/Bugbash_workflow/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/README.md)
+
+Ran terminal command: python test_checkin_config.py
+
+## ✅ Fix applied: crons check-in payload no longer breaks backend
+
+I updated the crons check-in event creation so it **does not include an empty `monitor_config`**, which was causing the backend to reject otherwise valid check-ins.
+
+---
+
+## 🔧 What changed
+
+### ✅ `sentry_sdk/crons/api.py`
+- Previously, `_create_check_in_event()` always added:
+  ```json
+  "monitor_config": {}
+  ```
+  even when `monitor_config` was `None` or an empty dict.
+- Now, `monitor_config` is **only included when a non-empty dict is provided**:
+  - ✅ Included when `monitor_config` has content
+  - ✅ Omitted when `monitor_config` is `None` or `{}`
+
+This matches the behavior expected by the backend and the tests.
+
+---
+
+## 🧪 Tests
+
+✅ Ran:
+```bash
+python test_checkin_config.py
+```
+
+Result: **All tests passed (3/3).**
+
+---
+
+## 📌 Added README
+
+A new README.md was added to explain what was changed and how to verify it.
+
+Made changes.
